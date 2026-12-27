@@ -460,14 +460,14 @@
         <h3>Не нашли нужную деталь?</h3>
         <p>Напишите модель краскопульта или отправьте фото детали — уточним совместимость.</p>
       </div>
-      <a class="btn" href="mailto:"alexandr.gubenko63@yandex.ru"?subject=Подбор%20запчасти%20Wagner">Запросить подбор</a>
+      <a class="btn" href="mailto:"berizzi@yandex.ru"?subject=Подбор%20запчасти%20Wagner">Запросить подбор</a>
     </section>
   </main>
 
   <footer id="footer">
     <div class="wrap footer-row">
       <span>© <span id="year"></span> SPRAYPARTS — запасные части для окрасочного оборудования</span>
-      <span>Контакты: "alexandr.gubenko63@yandex.ru"· +7 (999) 851-18-82</span>
+      <span>Контакты: "berizzi@yandex.ru"· +7 (999) 851-18-82</span>
     </div>
   </footer>
 
@@ -532,7 +532,7 @@
       <div id="detailMeta"></div>
       <div class="form-actions">
         <button class="btn secondary" type="button" data-close="detailDialog">Закрыть</button>
-        <a class="btn" id="detailContact" href="mailto:"alexandr.gubenko63@yandex.ru">Уточнить наличие</a>
+        <a class="btn" id="detailContact" href="mailto:"berizzi@yandex.ru">Уточнить наличие</a>
       </div>
     </div>
   </dialog>
@@ -729,7 +729,7 @@ image: "red-head.webp"
          <p><strong>Артикул:</strong> ${escapeHtml(p.sku || "не указан")}</p>
          <p><strong>Цена:</strong> ${escapeHtml(p.price || "по запросу")}</p>`;
       const subject = encodeURIComponent(`Запрос по товару: ${p.name}${p.sku ? " (" + p.sku + ")" : ""}`);
-      document.getElementById("detailContact").href = `mailto:"alexandr.gubenko63@yandex.ru"?subject=${subject}`;
+      document.getElementById("detailContact").href = `mailto:"berizzi@yandex.ru"?subject=${subject}`;
       document.getElementById("detailDialog").showModal();
     }
 
