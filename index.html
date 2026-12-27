@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Запасные части оригинальные и совместимые с оборудованием Wagner, Krautzberger</title>
+  <style>
+    :root {
+      --ink: #20252b;
+      --muted: #737b84;
+      --line: #e6e9ec;
+      --paper: #fff;
+      --wash: #f5f6f7;
+      --accent: #c6382d;
+      --accent-dark: #a92b22;
+      --green: #26734d;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 15px/1.5 Arial, Helvetica, sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: auto; }
+
+    .topline {
+  background: linear-gradient(
+    to bottom,
+    #fff 0 33.33%,
+    #0039a6 33.33% 66.66%,
+    #d52b1e 66.66% 100%
+  );
+  color: #18243a;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.topline .wrap {
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.topline .brand-label {
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .86);
+  letter-spacing: .06em;
+}
+      gap: 12px;
+    }
+    .topline a { color: #fff; opacity: .9; }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: #fff;
+    }
+    .header-row {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 9px;
+      font-size: 15px;
+    }
+    nav { display: flex; align-items: center; gap: 25px; color: #4e555d; }
+    nav a:hover, .crumbs a:hover { color: var(--accent); }
+    .contact {
+      text-align: right;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .contact strong { display: block; color: var(--ink); font-size: 15px; }
+
+        .hero {
+      margin: 30px 0 22px;
+      padding: 36px 40px;
+      border-radius: 18px;
+      background: linear-gradient(115deg, #f7f3f1, #f5f6f7 68%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: relative;
+      color: #fff;
+      background-image:
+        linear-gradient(rgba(20, 25, 30, .55), rgba(20, 25, 30, .55)),
+        url("hero-bg.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 18px;
+      border: 0;
+    }
+    .hero-bg .eyebrow { color: #ffb3aa; }
+    .hero-bg p { color: #e8ebee; }
+    .hero-copy { max-width: 700px; }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+    }
+    h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+    }
+    .hero p { max-width: 650px; margin: 0; color: #626b73; }
+    .hero-badge {
+      min-width: 160px;
+      padding: 18px;
+      border: 1px solid #e6d7d3;
+      border-radius: 14px;
+      background: rgba(255,255,255,.7);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .hero-badge strong { display: block; color: var(--accent); font-size: 25px; }
+
+    .crumbs { margin: 18px 0; color: var(--muted); font-size: 13px; }
+    .crumbs span { padding: 0 8px; color: #b2b8bd; }
+
+    .toolbar {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 28px 0 18px;
+    }
+    .toolbar h2 { margin: 0; font-size: 24px; letter-spacing: -.02em; }
+    .toolbar small { display: block; margin-top: 4px; color: var(--muted); }
+    .toolbar-controls { display: flex; gap: 10px; align-items: center; }
+    .search, .select {
+      min-height: 42px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .search { width: min(290px, 42vw); }
+
+    .catalog-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    aside {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    aside h3 { margin: 0 0 13px; font-size: 15px; }
+    .filter-list { display: grid; gap: 5px; }
+    .filter-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      color: #59616a;
+    }
+    .filter-btn:hover, .filter-btn.active { color: var(--accent); background: #fbf1ef; }
+    .filter-count { color: #9aa1a7; font-size: 12px; }
+    .aside-note {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      transition: box-shadow .18s, transform .18s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px #1b283414; }
+    .product-image {
+      height: 205px;
+      display: grid;
+      place-items: center;
+      padding: 14px;
+      background: #fff;
+      border-bottom: 1px solid #f0f1f2;
+    }
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .image-placeholder {
+      color: #a5abb0;
+      font-size: 13px;
+      text-align: center;
+    }
+    .card-body { padding: 15px; }
+    .tag {
+      display: inline-flex;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: #f2f4f5;
+      color: #68717a;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .tag.original { color: #315c8a; background: #edf4fb; }
+    .tag.compatible { color: var(--green); background: #edf7f1; }
+    .card h3 { min-height: 46px; margin: 10px 0 5px; font-size: 16px; line-height: 1.35; }
+    .sku { color: var(--muted); font-size: 12px; }
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .price { font-weight: 700; }
+    .price small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+    .btn {
+      min-height: 38px;
+      padding: 0 13px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn.secondary { color: var(--ink); border-color: var(--line); background: #fff; }
+    .btn.secondary:hover { background: var(--wash); }
+    .btn.danger { color: #b12525; border-color: #f0d8d8; background: #fff; }
+    .admin-actions { display: flex; gap: 7px; margin-top: 10px; }
+    .admin-actions .btn { min-height: 32px; padding: 0 10px; }
+
+    .empty {
+      grid-column: 1 / -1;
+      padding: 45px 20px;
+      border: 1px dashed #d6dadd;
+      border-radius: var(--radius);
+      color: var(--muted);
+      text-align: center;
+    }
+    .help-strip {
+      margin: 34px 0;
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-radius: var(--radius);
+      background: #f5f6f7;
+    }
+    .help-strip h3 { margin: 0 0 4px; }
+    .help-strip p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    footer { margin-top: 38px; padding: 28px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+
+    dialog {
+      width: min(560px, calc(100% - 28px));
+      max-height: 90vh;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      box-shadow: 0 20px 70px #0003;
+    }
+    dialog::backdrop { background: #15191dcc; }
+    .dialog-inner { padding: 24px; }
+    .dialog-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 18px; }
+    .dialog-head h2 { margin: 0; font-size: 22px; }
+    .close {
+      width: 34px; height: 34px; border: 0; border-radius: 8px;
+      background: var(--wash); color: var(--ink); font-size: 20px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 700; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 11px; border: 1px solid var(--line);
+      border-radius: 8px; background: #fff;
+    }
+    .field textarea { min-height: 82px; resize: vertical; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .detail-photo { width: 100%; height: 230px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+    .detail-copy { color: #626b73; }
+    .admin-bar {
+      display: none;
+      margin-top: 25px;
+      padding: 18px;
+      border: 1px solid #eed5d1;
+      border-radius: 10px;
+      background: #fff8f6;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    body.admin .admin-bar { display: flex; }
+    body.admin .admin-actions { display: flex; }
+    .admin-actions { display: none; }
+
+    @media (max-width: 900px) {
+      .catalog-layout { grid-template-columns: 190px 1fr; gap: 15px; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      nav { gap: 13px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 28px, 500px); }
+      .topline .wrap { justify-content: center; }
+      .topline .top-extra, nav, .contact { display: none; }
+      .header-row { min-height: 62px; }
+      .hero { padding: 25px 20px; margin-top: 18px; }
+      .hero-badge { display: none; }
+      .toolbar { display: block; }
+      .toolbar-controls { margin-top: 14px; }
+      .search { flex: 1; width: auto; }
+      .catalog-layout { display: block; }
+      aside { margin-bottom: 16px; }
+      .filter-list { grid-template-columns: repeat(2, 1fr); }
+      .aside-note { display: none; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-image { height: 150px; }
+      .card-body { padding: 11px; }
+      .card h3 { font-size: 14px; min-height: 57px; }
+      .card-bottom { display: block; }
+      .card-bottom .btn { width: 100%; margin-top: 10px; }
+      .help-strip, .footer-row { align-items: flex-start; flex-direction: column; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">
+  <div class="wrap">
+    <span class="brand-label">Russian innovations</span>
+  </div>
+</div>
+  <header>
+    <div class="wrap header-row">
+      <a class="brand" href="#" aria-label="На главную">
+        <span class="brand-mark">SP</span>
+        <span>SPRAYPARTS</span>
+      </a>
+      <nav aria-label="Основная навигация">
+        <a href="#catalog">Каталог</a>
+        <a href="#help">Подбор детали</a>
+        <a href="#footer">Контакты</a>
+      </nav>
+      <div class="contact">
+        <strong>+7 (999)-851-18-82</strong>
+        Свяжитесь с нами для подбора
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumbs">Главная <span>/</span> Запасные части <span>/</span> Wagner</div>
+
+    <section class="hero hero-bg">
+  <div class="hero-copy">
+    <div class="eyebrow">Каталог запчастей</div>
+    <h1>Запасные части совместимы с оборудованием Wagner и Krautzberger</h1>
+    <p>Оригинальные и совместимые детали для обслуживания и ремонта оборудования. Не уверены в совместимости? Отправьте нам модель краскопульта — поможем с подбором.</p>
+  </div>
+</section>
+    <div class="eyebrow">Каталог запчастей</div>
+    <h1>Запасные части совместимы с оборудованием Wagner и Krautzberger</h1>
+    <p>Оригинальные и совместимые детали...</p>
+  </div>
+</section>
+
+    <section id="catalog">
+      <div class="toolbar">
+        <div>
+          <h2>Каталог деталей</h2>
+          <small id="resultCount"></small>
+        </div>
+        <div class="toolbar-controls">
+          <input class="search" id="search" type="search" placeholder="Поиск по названию или артикулу">
+          <select class="select" id="sort" aria-label="Сортировка">
+            <option value="default">Сначала рекомендуемые</option>
+            <option value="name">По названию</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-bar">
+        <span><strong>Режим редактирования.</strong> Данные сохраняются в этом браузере.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn secondary" id="exportBtn" type="button">Скачать данные</button>
+          <button class="btn" id="addBtn" type="button">＋ Добавить товар</button>
+        </div>
+      </div>
+
+      <div class="catalog-layout">
+        <aside>
+          <h3>Тип детали</h3>
+          <div class="filter-list" id="filters">
+            <button class="filter-btn active" data-filter="all">Все детали <span class="filter-count" id="countAll"></span></button>
+            <button class="filter-btn" data-filter="original">Оригинальные <span class="filter-count" id="countOriginal"></span></button>
+            <button class="filter-btn" data-filter="compatible">Совместимые <span class="filter-count" id="countCompatible"></span></button>
+            <button class="filter-btn" data-filter="unspecified">Тип уточняется <span class="filter-count" id="countUnspecified"></span></button>
+          </div>
+          <div class="aside-note">Перед заказом сверяйте артикул и совместимость с конкретной моделью оборудования.</div>
+        </aside>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="help-strip" id="help">
+      <div>
+        <h3>Не нашли нужную деталь?</h3>
+        <p>Напишите модель краскопульта или отправьте фото детали — уточним совместимость.</p>
+      </div>
+      <a class="btn" href="mailto:info@example.com?subject=Подбор%20запчасти%20Wagner">Запросить подбор</a>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap footer-row">
+      <span>© <span id="year"></span> SPRAYPARTS — запасные части для окрасочного оборудования</span>
+      <span>Контакты: info@example.com · +7 (999) 851-18-82</span>
+    </div>
+  </footer>
+
+  <dialog id="editorDialog">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="editorTitle">Добавить товар</h2>
+        <button class="close" type="button" data-close="editorDialog" aria-label="Закрыть">×</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="name">Название</label>
+            <input id="name" required placeholder="Например, распылительная голова">
+          </div>
+          <div class="field">
+            <label for="sku">Артикул</label>
+            <input id="sku" placeholder="Укажите артикул">
+          </div>
+          <div class="field">
+            <label for="type">Тип товара</label>
+            <select id="type">
+              <option value="unspecified">Уточняется</option>
+              <option value="original">Оригинальная деталь</option>
+              <option value="compatible">Совместимая деталь</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="price">Цена</label>
+            <input id="price" placeholder="Цена по запросу">
+          </div>
+          <div class="field">
+            <label for="imageFile">Фото товара</label>
+            <input id="imageFile" type="file" accept="image/*">
+          </div>
+          <div class="field full">
+            <label for="imagePath">Или путь к файлу изображения</label>
+            <input id="imagePath" placeholder="Например: part.webp">
+          </div>
+          <div class="field full">
+            <label for="description">Описание и совместимость</label>
+            <textarea id="description" placeholder="Укажите модели краскопультов, параметры и другую важную информацию"></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn secondary" type="button" data-close="editorDialog">Отмена</button>
+          <button class="btn" type="submit">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="detailTitle"></h2>
+        <button class="close" type="button" data-close="detailDialog" aria-label="Закрыть">×</button>
+      </div>
+      <img class="detail-photo" id="detailPhoto" alt="">
+      <p class="detail-copy" id="detailDescription"></p>
+      <div id="detailMeta"></div>
+      <div class="form-actions">
+        <button class="btn secondary" type="button" data-close="detailDialog">Закрыть</button>
+        <a class="btn" id="detailContact" href="mailto:info@example.com">Уточнить наличие</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const initialProducts = [
+      {
+        id: "demo-1",
+name: "Красная распылительная голова",
+sku: "",
+type: "unspecified",
+price: "Цена по запросу",
+image: "red-head.webp",
+      },
+      {
+        id: "demo-2", name: "Материальная форсунка", sku: "",
+        type: "unspecified", price: "Цена по запросу",
+        image: "Материальная форсунка.webp",
+        description: "Демонстрационная карточка. Уточните совместимость с моделью краскопульта Wagner."
+      },
+      {
+        id: "demo-3", name: "Посадочное седло под материальную форсунку", sku: "",
+        type: "unspecified", price: "Цена по запросу",
+        image: "Посадочное седло под материальную форсунку.webp",
+        description: "Демонстрационная карточка. Добавьте артикул и сведения о совместимости."
+      },
+      {
+        id: "demo-4", name: "Посадочное уплотнение под распылительную голову", sku: "",
+        type: "unspecified", price: "Цена по запросу",
+        image: "Посадочное уплотнение под распылительную голову.webp",
+        description: "Демонстрационная карточка. Укажите применяемость, материал и другие характеристики."
+      },
+      {
+        id: "demo-5", name: "Синяя распылительная голова", sku: "",
+        type: "unspecified", price: "Цена по запросу",
+        image: "Синяя распылительная голова.webp",
+        description: "Демонстрационная карточка. Добавьте артикул, характеристики и список совместимых моделей."
+      }
+    ];
+
+    const STORAGE_KEY = "sprayparts-products-v1";
+    let products = loadProducts();
+    let activeFilter = "all";
+    let uploadedImage = "";
+
+    function loadProducts() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : initialProducts;
+      } catch {
+        return initialProducts;
+      }
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    const labelByType = {
+      original: "Оригинальная",
+      compatible: "Совместимая",
+      unspecified: "Тип уточняется"
+    };
+
+    function escapeHtml(value = "") {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[char]);
+    }
+
+    function render() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sort = document.getElementById("sort").value;
+
+      document.getElementById("countAll").textContent = products.length;
+      document.getElementById("countOriginal").textContent = products.filter(p => p.type === "original").length;
+      document.getElementById("countCompatible").textContent = products.filter(p => p.type === "compatible").length;
+      document.getElementById("countUnspecified").textContent = products.filter(p => p.type === "unspecified").length;
+
+      let shown = products.filter(p => {
+        const matchesType = activeFilter === "all" || p.type === activeFilter;
+        const haystack = `${p.name} ${p.sku} ${p.description}`.toLowerCase();
+        return matchesType && haystack.includes(query);
+      });
+      if (sort === "name") shown.sort((a, b) => a.name.localeCompare(b.name, "ru"));
+
+      document.getElementById("resultCount").textContent = `Найдено товаров: ${shown.length}`;
+      const grid = document.getElementById("productGrid");
+
+      if (!shown.length) {
+        grid.innerHTML = '<div class="empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтр или поисковую фразу.</div>';
+        return;
+      }
+
+      grid.innerHTML = shown.map(p => `
+        <article class="card">
+          <div class="product-image">
+            ${p.image
+              ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="image-placeholder" style="display:none">Изображение не найдено</span>`
+              : '<span class="image-placeholder">Фото пока не добавлено</span>'}
+          </div>
+          <div class="card-body">
+            <span class="tag ${p.type === "original" ? "original" : p.type === "compatible" ? "compatible" : ""}">${labelByType[p.type] || labelByType.unspecified}</span>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="sku">${p.sku ? `Артикул: ${escapeHtml(p.sku)}` : "Артикул не указан"}</div>
+            <div class="card-bottom">
+              <div class="price">${escapeHtml(p.price || "Цена по запросу")}<small>наличие уточняйте</small></div>
+              <button class="btn" type="button" data-detail="${escapeHtml(p.id)}">Подробнее</button>
+            </div>
+            <div class="admin-actions">
+              <button class="btn secondary" type="button" data-edit="${escapeHtml(p.id)}">Редактировать</button>
+              <button class="btn danger" type="button" data-delete="${escapeHtml(p.id)}">Удалить</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeFilter = button.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(item => item.classList.toggle("active", item === button));
+      render();
+    });
+
+    document.getElementById("search").addEventListener("input", render);
+    document.getElementById("sort").addEventListener("change", render);
+
+    document.getElementById("productGrid").addEventListener("click", event => {
+      const detailId = event.target.closest("[data-detail]")?.dataset.detail;
+      const editId = event.target.closest("[data-edit]")?.dataset.edit;
+      const deleteId = event.target.closest("[data-delete]")?.dataset.delete;
+
+      if (detailId) showDetails(detailId);
+      if (editId) openEditor(editId);
+      if (deleteId) {
+        const item = products.find(p => p.id === deleteId);
+        if (item && confirm(`Удалить товар «${item.name}»?`)) {
+          products = products.filter(p => p.id !== deleteId);
+          saveProducts();
+          render();
+        }
+      }
+    });
+
+    function showDetails(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("detailTitle").textContent = p.name;
+      const photo = document.getElementById("detailPhoto");
+      photo.src = p.image || "";
+      photo.style.display = p.image ? "block" : "none";
+      photo.alt = p.name;
+      document.getElementById("detailDescription").textContent = p.description || "Описание пока не добавлено.";
+      document.getElementById("detailMeta").innerHTML =
+        `<p><strong>Тип:</strong> ${escapeHtml(labelByType[p.type] || labelByType.unspecified)}</p>
+         <p><strong>Артикул:</strong> ${escapeHtml(p.sku || "не указан")}</p>
+         <p><strong>Цена:</strong> ${escapeHtml(p.price || "по запросу")}</p>`;
+      const subject = encodeURIComponent(`Запрос по товару: ${p.name}${p.sku ? " (" + p.sku + ")" : ""}`);
+      document.getElementById("detailContact").href = `mailto:info@example.com?subject=${subject}`;
+      document.getElementById("detailDialog").showModal();
+    }
+
+    function openEditor(id) {
+      const p = products.find(item => item.id === id);
+      document.getElementById("productForm").reset();
+      uploadedImage = "";
+      document.getElementById("productId").value = p?.id || "";
+      document.getElementById("editorTitle").textContent = p ? "Редактировать товар" : "Добавить товар";
+      document.getElementById("name").value = p?.name || "";
+      document.getElementById("sku").value = p?.sku || "";
+      document.getElementById("type").value = p?.type || "unspecified";
+      document.getElementById("price").value = p?.price || "";
+      document.getElementById("imagePath").value = p?.image || "";
+      document.getElementById("description").value = p?.description || "";
+      document.getElementById("editorDialog").showModal();
+    }
+
+    document.getElementById("addBtn").addEventListener("click", () => openEditor());
+
+    document.getElementById("imageFile").addEventListener("change", event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedImage = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("productForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const id = document.getElementById("productId").value || crypto.randomUUID();
+      const existing = products.find(p => p.id === id);
+      const path = document.getElementById("imagePath").value.trim();
+      const item = {
+        id,
+        name: document.getElementById("name").value.trim(),
+        sku: document.getElementById("sku").value.trim(),
+        type: document.getElementById("type").value,
+        price: document.getElementById("price").value.trim() || "Цена по запросу",
+        image: uploadedImage || path || existing?.image || "",
+        description: document.getElementById("description").value.trim()
+      };
+
+      if (existing) products = products.map(p => p.id === id ? item : p);
+      else products.unshift(item);
+
+      try {
+        saveProducts();
+        document.getElementById("editorDialog").close();
+        render();
+      } catch {
+        alert("Не удалось сохранить данные. Возможно, загруженное изображение слишком большое.");
+      }
+    });
+
+    document.querySelectorAll("[data-close]").forEach(button => {
+      button.addEventListener("click", () => document.getElementById(button.dataset.close).close());
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.altKey && event.shiftKey && event.key.toLowerCase() === "e") {
+        document.body.classList.toggle("admin");
+      }
+    });
+
+    document.querySelector(".brand").addEventListener("click", event => {
+      if (event.altKey) {
+        event.preventDefault();
+        document.body.classList.toggle("admin");
+      }
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(products, null, 2)], {type: "application/json"});
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "sprayparts-products.json";
+      link.click();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    render();
+  </script>
+</body>
+</html>
